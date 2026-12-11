@@ -1,23 +1,23 @@
 class Rom: 
-    def __init__(self, romnummer: int,pris_per_natt: float):
-      if romnummer <= 0:
-         raise ValueError("romnummer må være et posetivt tall.")
-      if pris_per_natt <= 0:
+    def __init__(self, Romnummer: int,Pris_per_natt: float):
+      if Romnummer <= 0:
+         raise ValueError("romnummer må være et positivt tall.")
+      if Pris_per_natt <= 0:
          raise ValueError("pris per natt må være større enn 0.")
 
-      self.romnummer = romnummer
-      self.pris_per_natt = float(pris_per_natt)
+      self.Romnummer = Romnummer
+      self.Pris_per_natt = float(pris_per_natt)
 
     def beregn_pris(self, antall_netter: int) -> float:
        if antall_netter <= 0:
           raise ValueError("antall netter må være minst 1.")
-       return self.pris_per_natt * antall_netter
+       return self.Pris_per_natt * antall_netter
 
     def romtype(self) -> str:
        return "Rom"
 
     def __str__(self) -> str:
-       return f"Rom {self.romnummer} ({self.romtype()}) - {self.pris_per_natt:.0f} kr/natt"
+       return f"Rom {self.romnummer} ({self.romtype()}) - {self.Pris_per_natt:.0f} kr/natt"
 
 class StandardRom(Rom):
    def romtype(self) -> str:
