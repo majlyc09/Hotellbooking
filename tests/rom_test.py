@@ -29,4 +29,12 @@ class Familierom(Rom):
       if ekstraseng_tillegg < 0:
          raise ValueError("Tillegg kan ikke være negativt.")
       self.ekstraseng_tillegg = float(ekstraseng_tillegg)
+      
+   def beregn_pris(self, antall_netter: int) -> float:
+      grunnpris = super().beregn_pris(antall_netter)
+      return grunnpris + self.ekstraseng_tillegg
+   
+   def romtype(self) -> str:
+      return "Familierom"
+   
     
