@@ -1,8 +1,8 @@
 import pytest
-from src.rom import StandardRom, Familierom
+from src.Rom import StandardRom, Familierom
 
 
-def test_beregn_pris_standardrom():
+def test_beregn_pris_standardRom():
     rom = StandardRom(101, 1000)
     assert rom.beregn_pris(3) == 3000.0
     assert rom.romtype() == "Standard"
