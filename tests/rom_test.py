@@ -6,7 +6,7 @@ class Rom:
          raise ValueError("pris per natt må være større enn 0.")
 
       self.Romnummer = Romnummer
-      self.Pris_per_natt = float(pris_per_natt)
+      self.Pris_per_natt = float(Pris_per_natt)
 
     def beregn_pris(self, antall_netter: int) -> float:
        if antall_netter <= 0:
@@ -36,5 +36,3 @@ class Familierom(Rom):
    
    def romtype(self) -> str:
       return "Familierom"
-   
-    
