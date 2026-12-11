@@ -21,7 +21,7 @@ class Rom:
 
 class StandardRom(Rom):
    def romtype(self) -> str:
-      return "standard"
+      return "Standard"
 
 class Familierom(Rom):
    def __init__(self, romnummer: int, pris_per_natt: float, ekstraseng_tillegg: float = 250.0):
