@@ -21,3 +21,10 @@ class Booking:
         self.gjestnavn = gjestnavn.strip()
         self.innsjekk = innsjekk
         self.utsjekk = utsjekk
+
+    def antall_netter(self) -> int:
+        return(self.utsjekk - self.innsjekk).days
+
+    def overlapper_med(self, annen_innsjekk: date, annen_utsjekk: date,) -> bool:
+        if annen_utsjekk <= annen_innsjekk:
+            
