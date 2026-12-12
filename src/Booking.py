@@ -27,4 +27,5 @@ class Booking:
 
     def overlapper_med(self, annen_innsjekk: date, annen_utsjekk: date,) -> bool:
         if annen_utsjekk <= annen_innsjekk:
-            
+            raise ValueError("utsjekkdato må være etter innsjekkdato")
+        return self.innsjekk < annen_utsjekk and annen_innsjekk < self.utsjekk
