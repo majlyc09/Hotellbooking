@@ -29,3 +29,9 @@ class Booking:
         if annen_utsjekk <= annen_innsjekk:
             raise ValueError("utsjekkdato må være etter innsjekkdato")
         return self.innsjekk < annen_utsjekk and annen_innsjekk < self.utsjekk
+
+    def __str__(self):
+        return(
+            f"Booking #{self.booking_ID}: Rom{self.romnummer} | "
+            f"{self.gjestnavn} ({self.innsjekk} til {self.utsjekk}, {self.antall_netter()} netter)"
+        )
