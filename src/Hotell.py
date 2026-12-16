@@ -32,7 +32,7 @@ class Hotell:
         return True
 
     def finn_ledige_rom(self, innsjekk: date, utsjekk: date) -> list[Rom]:
-        return [rom for rom in self.rom: 
+        return [rom for rom in self.rom.values()
         if self.er_rom_ledig(rom.romnummer, innsjekk, utsjekk)]
 
     def opprett_booking(
