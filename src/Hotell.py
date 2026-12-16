@@ -5,19 +5,19 @@ from src.Rom import Rom, StandardRom, Familierom
 from src.Booking import Booking
 
 class Hotell:
-    def __init__(self, navn: str, filsti: str = "Data/hotell_data.jason"):
+    def __init__(self, navn: str, filsti: str = "Data/hotell_data.json"):
         self.navn = navn
         self.filsti = Path(filsti)
         self.rom: dict[int, Rom] = {}
-        self.bookinger: dict[int, Booking] = {}
+        self.bookinger: dict[int, Booking] = []
         self._neste_booking_id = 1
 
     def legg_til_rom(self, rom: Rom) -> None:
-        if rom.Romnummer in self.rom:
-            raise ValueError(f"Rom {rom.Romnummer} finnes allerede.")
-        self.rom[rom.Romnummer] = rom
+        if rom.romnummer in self.rom:
+            raise ValueError(f"Rom {rom.romnummer} finnes allerede.")
+        self.rom[rom.romnummer] = rom
 
-    def Hent_rom(self, romnummer: int) -> Rom:
+    def hent_rom(self, romnummer: int) -> Rom:
         if romnummer not in self.rom:
             raise ValueError(f"Rom {romnummer} finnes ikke.")
         return self.rom[romnummer]
@@ -25,15 +25,15 @@ class Hotell:
     def er_rom_ledig(self, romnummer: int, innsjekk: date, utsjekk: date) -> bool:
         if romnummer not in self.rom:
             raise ValueError(f"Rom {romnummer} finnes ikke.")
-        for booking in self.bookinger.values():
-            if booking.rom.Romnummer == romnummer:
+        for booking in self.bookinger:
+            if booking.rom.romnummer == romnummer:
                 if not (utsjekk <= booking.innsjekk or innsjekk >= booking.utsjekk):
-                    return False
+                 return False
         return True
 
     def finn_ledige_rom(self, innsjekk: date, utsjekk: date) -> list[Rom]:
-        return [rom for rom in self.rom.values() 
-        if self.er_rom_ledig(rom.Romnummer, innsjekk, utsjekk)]
+        return [rom for rom in self.rom: 
+        if self.er_rom_ledig(rom.romnummer, innsjekk, utsjekk)]
 
     def opprett_booking(
         self, romnummer: int, gjestenavn: str, innsjekk: date, utsjekk: date
