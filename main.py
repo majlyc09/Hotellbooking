@@ -10,12 +10,12 @@ if str(ROT_MAPPE) not in sys.path:
 try:
     from src.Rom import StandardRom, Familierom
 except ImportError:
-    from src.rom import StandardRom, Familierom
+    from src.Rom import StandardRom, Familierom
 
 try:
     from src.Hotell import Hotell
 except ImportError:
-    from src.hotell import Hotell
+    from src.Hotell import Hotell
 
 
 def les_dato(ledetekst: str) -> date:
