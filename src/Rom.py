@@ -17,7 +17,7 @@ class Rom:
        return "Rom"
 
     def __str__(self) -> str:
-       return f"Rom {self.romnummer} ({self.romtype()}) - {self.Pris_per_natt:.0f} kr/natt"
+     return f"Rom {self.Romnummer} ({self.romtype()}) - {self.Pris_per_natt:.0f} kr/natt"
 
 class StandardRom(Rom):
    def romtype(self) -> str:

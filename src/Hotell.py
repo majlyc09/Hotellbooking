@@ -2,7 +2,7 @@ import json
 from datetime import date
 from pathlib import Path
 from src.Rom import Rom, StandardRom, Familierom
-from src.booking import Booking
+from src.Booking import Booking
 
 
 class Hotell:
@@ -76,7 +76,7 @@ class Hotell:
                 {
                     "type": r.romtype() if hasattr(r, "romtype") else type(r).__name__,
                     "romnummer": r.Romnummer,
-                    "pris_per_natt": r.pris_per_natt,
+                    "pris_per_natt": r.Pris_per_natt,
                     "ekstraseng_tillegg": getattr(r, "ekstraseng_tillegg", 0.0),
                 }
                 for r in self.rom.values()
