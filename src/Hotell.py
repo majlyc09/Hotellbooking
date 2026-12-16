@@ -2,20 +2,21 @@ import json
 from datetime import date
 from pathlib import Path
 from src.Rom import Rom, StandardRom, Familierom
-from src.Booking import Booking
+from src.booking import Booking
+
 
 class Hotell:
-    def __init__(self, navn: str, filsti: str = "Data/hotell_data.json"):
+    def __init__(self, navn: str, filsti: str = "data/hotell_data.json"):
         self.navn = navn
         self.filsti = Path(filsti)
         self.rom: dict[int, Rom] = {}
-        self.bookinger: dict[int, Booking] = []
+        self.bookinger: list[Booking] = []
         self._neste_booking_id = 1
 
     def legg_til_rom(self, rom: Rom) -> None:
-        if rom.romnummer in self.rom:
-            raise ValueError(f"Rom {rom.romnummer} finnes allerede.")
-        self.rom[rom.romnummer] = rom
+        if rom.Romnummer in self.rom:
+            raise ValueError(f"Rom {rom.Romnummer} finnes allerede.")
+        self.rom[rom.Romnummer] = rom
 
     def hent_rom(self, romnummer: int) -> Rom:
         if romnummer not in self.rom:
@@ -23,17 +24,17 @@ class Hotell:
         return self.rom[romnummer]
 
     def er_rom_ledig(self, romnummer: int, innsjekk: date, utsjekk: date) -> bool:
-        if romnummer not in self.rom:
-            raise ValueError(f"Rom {romnummer} finnes ikke.")
+        self.hent_rom(romnummer)
         for booking in self.bookinger:
-            if booking.rom.romnummer == romnummer:
-                if not (utsjekk <= booking.innsjekk or innsjekk >= booking.utsjekk):
-                 return False
+            if booking.romnummer == romnummer and booking.overlapper_med(innsjekk, utsjekk):
+                return False
         return True
 
     def finn_ledige_rom(self, innsjekk: date, utsjekk: date) -> list[Rom]:
-        return [rom for rom in self.rom.values()
-        if self.er_rom_ledig(rom.romnummer, innsjekk, utsjekk)]
+        return [
+            rom for rom in self.rom.values()
+            if self.er_rom_ledig(rom.Romnummer, innsjekk, utsjekk)
+        ]
 
     def opprett_booking(
         self, romnummer: int, gjestenavn: str, innsjekk: date, utsjekk: date
@@ -57,14 +58,14 @@ class Hotell:
             if booking.booking_id == booking_id:
                 self.bookinger.pop(i)
                 return True
-            return False
+        return False
 
     def beregn_bookingpris(self, booking_id: int) -> float:
         for booking in self.bookinger:
             if booking.booking_id == booking_id:
-                Rom = self.Hent_rom(booking.romnummer)
-                return Rom.beregn_pris(booking.antall_netter())
-            raise ValueError(f"Fant ikke booking ID{booking_id}.")
+                rom = self.hent_rom(booking.romnummer)
+                return rom.beregn_pris(booking.antall_netter())
+        raise ValueError(f"Fant ikke booking med ID {booking_id}.")
 
     def lagre_til_fil(self) -> None:
         self.filsti.parent.mkdir(parents=True, exist_ok=True)
@@ -73,8 +74,8 @@ class Hotell:
             "neste_booking_id": self._neste_booking_id,
             "rom": [
                 {
-                    "type": r.romtype(),
-                    "romnummer": r.romnummer,
+                    "type": r.romtype() if hasattr(r, "romtype") else type(r).__name__,
+                    "romnummer": r.Romnummer,
                     "pris_per_natt": r.pris_per_natt,
                     "ekstraseng_tillegg": getattr(r, "ekstraseng_tillegg", 0.0),
                 }
@@ -112,7 +113,7 @@ class Hotell:
                 )
             else:
                 rom_obj = StandardRom(r["romnummer"], r["pris_per_natt"])
-            self.rom[rom_obj.romnummer] = rom_obj
+            self.rom[rom_obj.Romnummer] = rom_obj
 
         for b in data.get("bookinger", []):
             self.bookinger.append(
@@ -124,6 +125,3 @@ class Hotell:
                     utsjekk=date.fromisoformat(b["utsjekk"]),
                 )
             )
-    
-
-    

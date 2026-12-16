@@ -1,6 +1,21 @@
+import sys
+from pathlib import Path
 from datetime import date
-from src.Rom import StandardRom, Familierom
-from src.Hotell import Hotell
+
+# Gjør at programmet fungerer BÅDE når du trykker ▶ Run i VS Code og fra terminalen
+ROT_MAPPE = Path(__file__).resolve().parent.parent
+if str(ROT_MAPPE) not in sys.path:
+    sys.path.insert(0, str(ROT_MAPPE))
+
+try:
+    from src.Rom import StandardRom, Familierom
+except ImportError:
+    from src.rom import StandardRom, Familierom
+
+try:
+    from src.Hotell import Hotell
+except ImportError:
+    from src.hotell import Hotell
 
 
 def les_dato(ledetekst: str) -> date:
@@ -21,7 +36,8 @@ def opprett_standard_data(hotell: Hotell) -> None:
 
 
 def main() -> None:
-    hotell = Hotell("Fjord Hotell", filsti="data/hotell_data.json")
+    datafil = ROT_MAPPE / "data" / "hotell_data.json"
+    hotell = Hotell("Fjord Hotell", filsti=str(datafil))
     hotell.last_fra_fil()
     opprett_standard_data(hotell)
 
@@ -37,6 +53,7 @@ def main() -> None:
         valg = input("Velg et alternativ: ").strip()
 
         if valg == "1":
+            print("\n--- Alle rom ---")
             for rom in hotell.rom.values():
                 print(f"- {rom}")
 
@@ -48,6 +65,7 @@ def main() -> None:
                 if not ledige:
                     print("Ingen ledige rom i denne perioden.")
                 else:
+                    print("\n--- Ledige rom ---")
                     for rom in ledige:
                         print(f"- {rom}")
             except ValueError as e:
@@ -62,11 +80,12 @@ def main() -> None:
                 booking = hotell.opprett_booking(romnummer, gjestenavn, innsjekk, utsjekk)
                 pris = hotell.beregn_bookingpris(booking.booking_id)
                 hotell.lagre_til_fil()
-                print(f"Booking opprettet! {booking} | Totalpris: {pris:.2f} kr")
+                print(f"\nBooking opprettet! {booking} | Totalpris: {pris:.2f} kr")
             except ValueError as e:
                 print(f"Kunne ikke opprette booking: {e}")
 
         elif valg == "4":
+            print("\n--- Aktive bookinger ---")
             if not hotell.bookinger:
                 print("Ingen aktive bookinger.")
             else:
